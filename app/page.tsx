@@ -1,65 +1,126 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import { ChatWidget } from '@/components/chat/chat-widget';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Bot, Shield, Zap, Clock } from 'lucide-react';
 
 export default function Home() {
+  const [chatOpen, setChatOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      {/* Header */}
+      <header className="container mx-auto px-4 py-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Bot className="h-8 w-8 text-blue-600" />
+            <span className="text-xl font-bold">HR Hotline Bot</span>
+          </div>
+          <Link href="/login">
+            <Button variant="outline">Login / Sign Up</Button>
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-20 text-center">
+        <h1 className="text-5xl font-bold tracking-tight mb-6">
+          Your AI-Powered HR Assistant
+        </h1>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+          Get instant answers to HR questions, access policy information, and escalate
+          complex issues to human experts—all through a simple chat interface.
+        </p>
+        <div className="flex gap-4 justify-center">
+          <Button size="lg" className="text-lg px-8" onClick={() => setChatOpen(true)}>
+            Try Demo Chat
+          </Button>
+          <Link href="/login">
+            <Button size="lg" variant="outline" className="text-lg px-8">
+              Login / Sign Up
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-4">
+              <Zap className="h-8 w-8" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Instant Answers</h3>
+            <p className="text-muted-foreground">
+              Get immediate responses to common HR questions from your knowledge base
+            </p>
+          </div>
+
+          <div className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-100 text-purple-600 mb-4">
+              <Shield className="h-8 w-8" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Smart Escalation</h3>
+            <p className="text-muted-foreground">
+              Sensitive topics are automatically escalated to human HR professionals
+            </p>
+          </div>
+
+          <div className="text-center p-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mb-4">
+              <Clock className="h-8 w-8" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">24/7 Availability</h3>
+            <p className="text-muted-foreground">
+              Always available to help employees, even outside business hours
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Demo Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+          <h2 className="text-3xl font-bold mb-4 text-center">See It In Action</h2>
+          <p className="text-center text-muted-foreground mb-8">
+            Click the chat button in the bottom right to try the HR assistant
           </p>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="border rounded-lg p-6">
+              <h3 className="font-semibold mb-3">Try asking:</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>• &quot;How many PTO days do I get?&quot;</li>
+                <li>• &quot;When is the next company holiday?&quot;</li>
+                <li>• &quot;How do I update my benefits?&quot;</li>
+                <li>• &quot;What&apos;s the payroll schedule?&quot;</li>
+              </ul>
+            </div>
+
+            <div className="border rounded-lg p-6">
+              <h3 className="font-semibold mb-3">Features:</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>• ✅ Policy citations with sources</li>
+                <li>• ✅ Confidence scoring</li>
+                <li>• ✅ Ticket escalation</li>
+                <li>• ✅ Conversation history</li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t mt-20">
+        <div className="container mx-auto px-4 py-8 text-center text-muted-foreground">
+          <p>© 2025 HR Hotline Bot MVP - Built with Next.js, TypeScript, and AI</p>
         </div>
-      </main>
+      </footer>
+
+      {/* Chat Widget */}
+      <ChatWidget initialOpen={chatOpen} onOpenChange={setChatOpen} />
     </div>
   );
 }
